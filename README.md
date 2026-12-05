@@ -17,3 +17,30 @@ This Next.js app is the central information hub. Health officials use it to see 
 - Train or host ML models
 - Accept citizen photo uploads directly (that flows mobile → backend → S3)
 - Define the shared API contract (consumes OpenAPI / types from `dengue-shared`)
+
+## Scaffold status
+
+Next.js app tree is a **scaffold** (empty stubs). Implement UI against `dengue-backend` public APIs only. Do not call S3 or `dengue-ml` directly.
+
+## Team ownership
+
+| GitHub | Role |
+|--------|------|
+| **ssg1113** | Primary owner — dashboard UI and data fetching from backend |
+| **ashmax77** | Does not own this UI; coordinates only if contract/backend GET forecasts change |
+
+Public backend paths for this app: see `dengue-backend/README.md` (ssg1113). Org rules: `dengue-shared/CONTRIBUTING.md`.
+
+## Pinned contract
+
+Pin `dengue-shared` tag **`v0.1.0`** (or newer). Prefer OpenAPI codegen; until then use `@dengue-aware/shared` enums from `dengue-shared/packages/ts`.
+
+## How this app gets data
+
+1. Set `NEXT_PUBLIC_API_BASE_URL` (see `.env.example`) to the backend `/v1` base.
+2. Send `Authorization: Bearer <JWT>` on protected routes.
+3. Use only public endpoints (`/forecasts`, `/reports`, `/alerts`, …) — never `/internal/ml/*`.
+
+## Branch naming
+
+`web/<topic>` — e.g. `web/forecast-map`.
