@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <rect width="800" height="200" fill="#dbeafe"/>
+  <rect y="200" width="800" height="340" fill="#9ca3af"/>
+  <!-- Unfinished concrete columns & slab -->
+  <rect x="70" y="60" width="48" height="210" fill="#6b7280"/>
+  <rect x="340" y="40" width="52" height="230" fill="#6b7280"/>
+  <rect x="640" y="75" width="48" height="195" fill="#6b7280"/>
+  <rect x="40" y="235" width="720" height="36" fill="#78716c"/>
+  <!-- Concrete foundation pit with rainwater pooling (matches bbox x:14%..76%, y:48%..88%) -->
+  <polygon points="120,275 640,275 680,465 95,465" fill="#4b5563" stroke="#374151" stroke-width="6"/>
+  <polygon points="138,295 620,295 650,445 115,445" fill="#0f766e" opacity="0.72"/>
+  <ellipse cx="380" cy="370" rx="200" ry="52" fill="#14b8a6" opacity="0.35"/>
+  <!-- Rebar rods -->
+  <path d="M160 275 L160 220 M190 275 L190 215 M580 275 L580 215 M610 275 L610 225" stroke="#7c2d12" stroke-width="5"/>
+  <!-- Plastic tarp & bucket on right -->
+  <rect x="645" y="340" width="80" height="75" rx="6" fill="#ca8a04"/>
+  <ellipse cx="685" cy="342" rx="36" ry="10" fill="#3f6212"/>
+  <rect x="16" y="498" width="290" height="28" rx="4" fill="#0f172a" opacity="0.72"/>
+  <text x="28" y="517" fill="#e2e8f0" font-family="monospace" font-size="13">FIELD CAM · 7.0840°N 80.0098°E</text>
+</svg>
+

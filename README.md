@@ -38,8 +38,9 @@ Pin `dengue-shared` tag **`v0.1.0`** (or newer). Prefer OpenAPI codegen; until t
 ## How this app gets data
 
 1. Set `NEXT_PUBLIC_API_BASE_URL` (see `.env.example`) to the backend `/v1` base.
-2. Send `Authorization: Bearer <JWT>` on protected routes.
-3. Use only public endpoints (`/forecasts`, `/reports`, `/alerts`, …) — never `/internal/ml/*`.
+2. Set `NEXT_PUBLIC_USE_MOCK_DATA=false` to connect to the live FastAPI backend (defaults to `true` for standalone UI development with Sri Lanka demo data).
+3. Send `Authorization: Bearer <JWT>` on protected routes.
+4. Use only public endpoints (`/dashboard/summary`, `/forecasts`, `/maps/breeding-areas`, `/reports`, `/alerts`) — never `/internal/ml/*`.
 
 ## Branch naming
 
