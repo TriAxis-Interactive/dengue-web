@@ -1,0 +1,86 @@
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --background: 210 25% 97%;
+    --foreground: 215 32% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 32% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 32% 12%;
+
+    --primary: 204 72% 21%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 22% 93%;
+    --secondary-foreground: 215 28% 18%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 44%;
+
+    --accent: 192 82% 31%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 86%;
+    --ring: 204 72% 21%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Leaflet overrides to match government GIS styling */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #eef3f8;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  border: 1px solid hsl(214 20% 88%);
+  box-shadow: 0 10px 25px -5px rgb(15 23 42 / 0.12);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+

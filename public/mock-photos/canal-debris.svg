@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <rect width="800" height="190" fill="#bae6fd"/>
+  <rect y="190" width="800" height="350" fill="#4d7c0f"/>
+  <!-- Canal embankment and stagnant water body (matches bbox x:10%..88%, y:42%..86%) -->
+  <polygon points="0,235 800,220 800,455 0,485" fill="#1e293b"/>
+  <polygon points="0,255 800,242 800,430 0,460" fill="#3f6212"/>
+  <!-- Floating debris & coconut husks -->
+  <ellipse cx="230" cy="340" rx="58" ry="24" fill="#78350f"/>
+  <ellipse cx="470" cy="330" rx="75" ry="28" fill="#65a30d" opacity="0.7"/>
+  <rect x="540" y="345" width="70" height="30" rx="6" fill="#cbd5e1" opacity="0.8"/>
+  <ellipse cx="360" cy="375" rx="95" ry="25" fill="#365314" opacity="0.85"/>
+  <rect x="16" y="498" width="290" height="28" rx="4" fill="#0f172a" opacity="0.72"/>
+  <text x="28" y="517" fill="#e2e8f0" font-family="monospace" font-size="13">FIELD CAM · 7.7170°N 81.7000°E</text>
+</svg>
+

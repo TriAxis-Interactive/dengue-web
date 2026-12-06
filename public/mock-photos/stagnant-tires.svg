@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b7280"/>
+      <stop offset="100%" stop-color="#4b5563"/>
+    </linearGradient>
+    <radialGradient id="puddle" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3f6212" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#365314" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.4"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="220" fill="url(#sky)"/>
+  <rect y="220" width="800" height="320" fill="url(#ground)"/>
+  <!-- Corrugated wall & foliage background -->
+  <rect x="0" y="95" width="800" height="130" fill="#78716c"/>
+  <path d="M0 105 H800 M0 125 H800 M0 145 H800 M0 165 H800 M0 185 H800 M0 205 H800" stroke="#57534e" stroke-width="3"/>
+  <ellipse cx="90" cy="140" rx="70" ry="60" fill="#15803d"/>
+  <ellipse cx="140" cy="160" rx="60" ry="48" fill="#166534"/>
+  <ellipse cx="720" cy="150" rx="85" ry="65" fill="#166534"/>
+  <!-- Puddle around tires (matches bbox ~ x:18%..62%, y:48%..88%) -->
+  <ellipse cx="330" cy="395" rx="190" ry="70" fill="url(#puddle)"/>
+  <ellipse cx="315" cy="390" rx="145" ry="44" fill="#4d7c0f" opacity="0.55"/>
+  <!-- Stacked discarded tires (matches bbox ~ x:16%..54%, y:40%..80%) -->
+  <g transform="translate(170,255)">
+    <ellipse cx="110" cy="120" rx="95" ry="34" fill="#111827" stroke="#374151" stroke-width="5"/>
+    <ellipse cx="110" cy="116" rx="52" ry="16" fill="#365314"/>
+    <ellipse cx="145" cy="88" rx="92" ry="32" fill="#1f2937" stroke="#374151" stroke-width="5"/>
+    <ellipse cx="145" cy="84" rx="50" ry="15" fill="#3f6212"/>
+    <ellipse cx="95" cy="60" rx="84" ry="30" fill="#111827" stroke="#4b5563" stroke-width="5"/>
+    <ellipse cx="95" cy="56" rx="46" ry="14" fill="#1e293b"/>
+  </g>
+  <!-- Discarded plastic container on right (matches bbox ~ x:64%..84%, y:54%..82%) -->
+  <g transform="translate(525,305)">
+    <rect x="0" y="15" width="130" height="95" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="4"/>
+    <ellipse cx="65" cy="20" rx="56" ry="14" fill="#365314"/>
+    <rect x="20" y="45" width="90" height="18" rx="4" fill="#60a5fa" opacity="0.45"/>
+  </g>
+  <!-- Field camera metadata watermark -->
+  <rect x="16" y="498" width="290" height="28" rx="4" fill="#0f172a" opacity="0.72"/>
+  <text x="28" y="517" fill="#e2e8f0" font-family="monospace" font-size="13">FIELD CAM · 6.9147°N 79.8780°E</text>
+</svg>
+
