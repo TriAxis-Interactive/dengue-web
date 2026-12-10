@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Camera, LayoutGrid, MapPin } from "lucide-react";
+import { Activity, Camera, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MAP_TABS = [
-  { href: "/maps", label: "All Maps Hub", icon: LayoutGrid },
   { href: "/maps/incidents", label: "Incidents & Forecast", icon: Activity },
   { href: "/maps/breeding", label: "Breeding Areas", icon: MapPin },
   { href: "/maps/reports", label: "Citizen Photo Reports", icon: Camera },
@@ -39,4 +38,3 @@ export function MapSectionNav() {
     </div>
   );
 }
-

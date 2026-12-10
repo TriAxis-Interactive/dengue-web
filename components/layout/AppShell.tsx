@@ -10,7 +10,6 @@ import {
   Camera,
   FileCheck2,
   LayoutDashboard,
-  Map as MapIcon,
   MapPin,
   Menu,
   Radio,
@@ -35,7 +34,6 @@ interface NavItem {
 const ROUTE_TITLES: Record<string, string> = {
   "/": "National Surveillance Overview",
   "/forecast": "District Dengue Forecasts",
-  "/maps": "GIS Surveillance Maps",
   "/maps/incidents": "Dengue Incidents & Forecast Map",
   "/maps/breeding": "Vector Breeding Areas Map",
   "/maps/reports": "Citizen Photo Reports Map",
@@ -65,7 +63,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const surveillanceItems: NavItem[] = [
     { label: "District Forecasts", href: "/forecast", icon: TrendingUp, matchPrefix: true },
-    { label: "Maps Hub", href: "/maps", icon: MapIcon },
     { label: "Incidents & Forecast", href: "/maps/incidents", icon: Activity },
     { label: "Breeding Areas", href: "/maps/breeding", icon: MapPin },
     { label: "Citizen Reports Map", href: "/maps/reports", icon: Camera },

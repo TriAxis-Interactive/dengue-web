@@ -57,7 +57,7 @@ export default function DashboardPage() {
               </Link>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <Link href="/maps">
+              <Link href="/maps/incidents">
                 <MapIcon className="h-4 w-4" /> Surveillance Maps
               </Link>
             </Button>

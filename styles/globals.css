@@ -64,7 +64,7 @@
 /* Leaflet overrides to match government GIS styling */
 .leaflet-container {
   font-family: var(--font-sans);
-  background-color: #eef3f8;
+  background-color: #ffffff;
 }
 
 .leaflet-popup-content-wrapper {

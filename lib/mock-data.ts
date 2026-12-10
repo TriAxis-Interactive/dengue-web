@@ -571,6 +571,35 @@ function computeRiskLevel(incidencePer100k: number, trendPct: number): RiskLevel
   return "low";
 }
 
+const POSITIVE_TEST_CASES_BY_ID: Record<string, number> = {
+  colombo: 1284,
+  gampaha: 1042,
+  kalutara: 564,
+  kandy: 682,
+  matale: 157,
+  "nuwara-eliya": 28,
+  galle: 412,
+  matara: 195,
+  hambantota: 54,
+  jaffna: 349,
+  kilinochchi: 17,
+  mannar: 16,
+  mullaitivu: 14,
+  vavuniya: 19,
+  trincomalee: 117,
+  batticaloa: 248,
+  ampara: 25,
+  kalmunai: 161,
+  kurunegala: 334,
+  puttalam: 190,
+  anuradhapura: 72,
+  polonnaruwa: 50,
+  badulla: 150,
+  monaragala: 78,
+  ratnapura: 483,
+  kegalle: 420,
+};
+
 function buildDistrictForecast(seed: DistrictSeed, idx: number): DistrictForecast {
   const threshold = Math.max(25, Math.round(seed.baseWeekly * 0.92));
   const series: ForecastPoint[] = [];
@@ -625,7 +654,7 @@ function buildDistrictForecast(seed: DistrictSeed, idx: number): DistrictForecas
   const trendPct =
     Math.round((((predictedNextWeekCases - previousWeeklyCases) / Math.max(1, previousWeeklyCases)) * 100) * 10) / 10;
 
-  const positiveTestCases = currentWeeklyCases;
+  const positiveTestCases = POSITIVE_TEST_CASES_BY_ID[seed.id] ?? currentWeeklyCases;
   const ns1Positive = Math.round(positiveTestCases * 0.56);
   const igmPositive = Math.round(positiveTestCases * 0.29);
   const pcrConfirmed = Math.max(0, positiveTestCases - ns1Positive - igmPositive);

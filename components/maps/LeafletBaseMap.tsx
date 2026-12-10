@@ -46,7 +46,7 @@ export function LeafletBaseMap({
     const baseGeoLayer = L.geoJSON(SRI_LANKA_GEOJSON, {
       interactive: false,
       style: {
-        fillColor: "#FFFFFF",
+        fillColor: "#F8FAFC",
         fillOpacity: 1,
         color: "#CBD5E1",
         weight: 1,
@@ -74,7 +74,7 @@ export function LeafletBaseMap({
     }
 
     if (!center && !zoom && sriLankaBounds.isValid()) {
-      map.fitBounds(sriLankaBounds, { padding: [16, 16] });
+      map.fitBounds(sriLankaBounds, { padding: [18, 18] });
     }
 
     const overlayGroup = L.layerGroup().addTo(map);
@@ -111,22 +111,22 @@ export function LeafletBaseMap({
     if (center && zoom !== undefined) {
       map.setView(center, zoom, { animate: true });
     } else if (bounds && bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [16, 16], animate: true });
+      map.fitBounds(bounds, { padding: [18, 18], animate: true });
     }
   };
 
   return (
-    <div className={cn("relative w-full overflow-hidden rounded-lg border bg-[#EEF3F8]", heightClass)}>
+    <div className={cn("relative w-full overflow-hidden rounded-lg border border-slate-300 bg-white", heightClass)}>
       <div ref={containerRef} className="h-full w-full z-0" />
 
-      {/* Top-right map reset control */}
-      <div className="absolute right-3 top-3 z-[400] flex items-center gap-1.5">
+      {/* Top-left reset control below zoom buttons, keeping top-right clear for legend + north arrow */}
+      <div className="absolute left-2.5 top-[78px] z-[400] flex items-center">
         <Button
           type="button"
           size="icon"
           variant="outline"
           onClick={handleResetView}
-          className="h-8 w-8 bg-white/95 shadow-sm backdrop-blur"
+          className="h-[30px] w-[30px] border-slate-300 bg-white/95 shadow-xs hover:bg-slate-50"
           title="Reset Sri Lanka view"
           aria-label="Reset map view"
         >
