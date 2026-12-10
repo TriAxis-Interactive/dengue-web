@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Calendar, MapPin, User } from "lucide-react";
 import { DynamicMiniLocationMap } from "@/components/maps/MapWrappers";
 import { CnnImageViewer } from "@/components/reports/CnnImageViewer";
+import { CnnLabelReviewPanel } from "@/components/reports/CnnLabelReviewPanel";
 import { ReportStatusPanel } from "@/components/reports/ReportStatusPanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -135,6 +136,13 @@ export default function CitizenReportDetailPage() {
                   </div>
                 </CardContent>
               </Card>
+
+              <CnnLabelReviewPanel
+                report={report}
+                modelLabel={report.cnnAnalysis.predictedClass}
+                modelConfidence={report.cnnAnalysis.confidence}
+                alreadyReviewed={report.reviewNotes.some((n) => n.id.startsWith("hitl-"))}
+              />
 
               <ReportStatusPanel report={report} />
             </div>
