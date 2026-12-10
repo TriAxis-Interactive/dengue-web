@@ -16,6 +16,12 @@ import {
   openApiForecastToDistrictForecast,
 } from "@/lib/forecast-adapter";
 import {
+  openApiReportToCitizenReport,
+  type OpenApiCnnLabel,
+  type OpenApiCnnReview,
+  type OpenApiReport,
+} from "@/lib/report-adapter";
+import {
   getMockAlerts,
   getMockBreedingAreas,
   getMockDashboardSummary,
@@ -187,7 +193,35 @@ export async function fetchReports(filters?: ReportFilters): Promise<CitizenRepo
   if (USE_MOCK_DATA) {
     return mockDelay(getMockReports(filters));
   }
-  return mockDelay(getMockReports(filters));
+  const params = new URLSearchParams();
+  params.set("pageSize", "100");
+  if (filters?.cnnResult === "positive" || filters?.cnnResult === "negative") {
+    // Server filter is needsReview / status; client filters CNN polarity after adapt.
+  }
+  const data = await request<{ items: OpenApiReport[] }>(`/reports?${params.toString()}`);
+  let items = data.items.map(openApiReportToCitizenReport);
+  if (filters?.search) {
+    const q = filters.search.toLowerCase();
+    items = items.filter(
+      (r) =>
+        r.id.toLowerCase().includes(q) ||
+        r.title.toLowerCase().includes(q) ||
+        r.districtName.toLowerCase().includes(q)
+    );
+  }
+  if (filters?.districtId && filters.districtId !== "all") {
+    items = items.filter((r) => r.districtId === filters.districtId);
+  }
+  if (filters?.status && filters.status !== "all") {
+    items = items.filter((r) => r.status === filters.status);
+  }
+  if (filters?.cnnResult === "positive") {
+    items = items.filter((r) => r.cnnAnalysis.isBreedingSiteDetected);
+  }
+  if (filters?.cnnResult === "negative") {
+    items = items.filter((r) => !r.cnnAnalysis.isBreedingSiteDetected);
+  }
+  return items;
 }
 
 export async function fetchReportById(id: string): Promise<CitizenReport> {
@@ -198,11 +232,33 @@ export async function fetchReportById(id: string): Promise<CitizenReport> {
     }
     return mockDelay(found);
   }
-  const found = getMockReportById(id);
-  if (!found) {
-    throw new ApiError(`Citizen report "${id}" not found.`, 404);
+  const data = await request<OpenApiReport>(`/reports/${id}`);
+  return openApiReportToCitizenReport(data);
+}
+
+export async function submitCnnLabelReview(
+  reportId: string,
+  body: {
+    correctedLabel: OpenApiCnnLabel;
+    action: "confirm" | "relabel" | "drop";
+    notes?: string;
+    reviewer?: string;
   }
-  return mockDelay(found);
+): Promise<OpenApiCnnReview> {
+  if (USE_MOCK_DATA) {
+    return mockDelay({
+      reportId,
+      correctedLabel: body.correctedLabel,
+      action: body.action,
+      notes: body.notes,
+      reviewer: body.reviewer || "web_authority",
+      reviewedAt: new Date().toISOString(),
+    });
+  }
+  return request<OpenApiCnnReview>(`/reports/${reportId}/cnn-review`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
 }
 
 export async function updateReportStatus(input: UpdateReportStatusInput): Promise<CitizenReport> {
