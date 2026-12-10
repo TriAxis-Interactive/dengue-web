@@ -560,7 +560,7 @@ const EPI_WEEKS = [
 
 function computeRiskLevel(incidencePer100k: number, trendPct: number): RiskLevel {
   if (incidencePer100k >= 17.5 || (incidencePer100k >= 14 && trendPct >= 18)) {
-    return "critical";
+    return "very_high";
   }
   if (incidencePer100k >= 11.5 || (incidencePer100k >= 8.5 && trendPct >= 14)) {
     return "high";
@@ -682,7 +682,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
     radiusMeters: 420,
     habitatType: "blocked_drain",
     riskScore: 93,
-    riskLevel: "critical",
+    riskLevel: "very_high",
     larvalIndex: 28.4,
     status: "active",
     lastInspectedAt: "2026-12-05T15:20:00+05:30",
@@ -701,7 +701,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
     radiusMeters: 350,
     habitatType: "construction_site",
     riskScore: 87,
-    riskLevel: "critical",
+    riskLevel: "very_high",
     larvalIndex: 24.1,
     status: "under_treatment",
     lastInspectedAt: "2026-12-05T11:10:00+05:30",
@@ -739,7 +739,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
     radiusMeters: 380,
     habitatType: "tire_dump",
     riskScore: 91,
-    riskLevel: "critical",
+    riskLevel: "very_high",
     larvalIndex: 26.8,
     status: "active",
     lastInspectedAt: "2026-12-06T08:45:00+05:30",
@@ -834,7 +834,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
     radiusMeters: 480,
     habitatType: "stagnant_water",
     riskScore: 89,
-    riskLevel: "critical",
+    riskLevel: "very_high",
     larvalIndex: 25.3,
     status: "active",
     lastInspectedAt: "2026-12-06T07:30:00+05:30",
@@ -1875,9 +1875,9 @@ export function getMockDashboardSummary(): DashboardSummary {
     weeklyCasesChangePct,
     predicted4WeekNationalCases,
     predictedChangePct,
-    criticalDistrictsCount: DISTRICT_FORECASTS.filter((d) => d.riskLevel === "critical").length,
+    criticalDistrictsCount: DISTRICT_FORECASTS.filter((d) => d.riskLevel === "very_high").length,
     highRiskDistrictsCount: DISTRICT_FORECASTS.filter(
-      (d) => d.riskLevel === "critical" || d.riskLevel === "high"
+      (d) => d.riskLevel === "very_high" || d.riskLevel === "high"
     ).length,
     pendingReportsCount: reportsStore.filter((r) => r.status === "pending" || r.status === "under_review").length,
     cnnFlaggedReportsCount: reportsStore.filter((r) => r.cnnAnalysis.isBreedingSiteDetected).length,

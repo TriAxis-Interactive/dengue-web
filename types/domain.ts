@@ -1,4 +1,5 @@
-export type RiskLevel = "low" | "moderate" | "high" | "critical";
+/** OpenAPI RiskLevel (forecast / breeding UI). Alert severity stays separate. */
+export type RiskLevel = "low" | "moderate" | "high" | "very_high";
 
 export type Province =
   | "Western"

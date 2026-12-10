@@ -9,6 +9,12 @@ import type {
   UpdateAlertStatusInput,
   UpdateReportStatusInput,
 } from "@/types";
+import type { OpenApiForecast, OpenApiForecastListResponse } from "@/types/openapi";
+import {
+  dashboardSummaryFromForecasts,
+  openApiForecastsToDistrictForecasts,
+  openApiForecastToDistrictForecast,
+} from "@/lib/forecast-adapter";
 import {
   getMockAlerts,
   getMockBreedingAreas,
@@ -97,11 +103,33 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+async function fetchOpenApiForecastHorizon(horizonDays: number): Promise<OpenApiForecast[]> {
+  const query = buildQuery({
+    horizonDays: String(horizonDays),
+    page: "1",
+    pageSize: "100",
+  });
+  const payload = await request<OpenApiForecastListResponse>(`/forecasts${query}`);
+  return payload.items;
+}
+
+/** Load 7/14/28d OpenAPI forecasts and merge for the UI. */
+async function fetchLiveForecastItems(): Promise<OpenApiForecast[]> {
+  const [h7, h14, h28] = await Promise.all([
+    fetchOpenApiForecastHorizon(7),
+    fetchOpenApiForecastHorizon(14),
+    fetchOpenApiForecastHorizon(28),
+  ]);
+  return [...h7, ...h14, ...h28];
+}
+
 export async function fetchDashboardSummary(): Promise<DashboardSummary> {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockDashboardSummary());
   }
-  return request<DashboardSummary>("/dashboard/summary");
+  // /dashboard/summary is not in OpenAPI v0.1.0 — derive from live forecasts.
+  const districts = openApiForecastsToDistrictForecasts(await fetchLiveForecastItems());
+  return dashboardSummaryFromForecasts(districts);
 }
 
 export async function fetchForecasts(params?: {
@@ -111,11 +139,14 @@ export async function fetchForecasts(params?: {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockForecasts(params));
   }
-  const query = buildQuery({
-    province: params?.province,
-    risk_level: params?.riskLevel,
-  });
-  return request<DistrictForecast[]>(`/forecasts${query}`);
+  let districts = openApiForecastsToDistrictForecasts(await fetchLiveForecastItems());
+  if (params?.province && params.province !== "all") {
+    districts = districts.filter((d) => d.province === params.province);
+  }
+  if (params?.riskLevel && params.riskLevel !== "all") {
+    districts = districts.filter((d) => d.riskLevel === params.riskLevel);
+  }
+  return districts;
 }
 
 export async function fetchDistrictForecast(district: string): Promise<DistrictForecast> {
@@ -126,7 +157,18 @@ export async function fetchDistrictForecast(district: string): Promise<DistrictF
     }
     return mockDelay(found);
   }
-  return request<DistrictForecast>(`/forecasts/${encodeURIComponent(district)}`);
+  const code = district.trim().toUpperCase();
+  const [h7, h14, h28] = await Promise.all([
+    request<OpenApiForecast>(`/forecasts/${encodeURIComponent(code)}?horizonDays=7`).catch(() => null),
+    request<OpenApiForecast>(`/forecasts/${encodeURIComponent(code)}?horizonDays=14`).catch(() => null),
+    request<OpenApiForecast>(`/forecasts/${encodeURIComponent(code)}?horizonDays=28`).catch(() => null),
+  ]);
+  const items = [h7, h14, h28].filter((x): x is OpenApiForecast => x != null);
+  const found = openApiForecastToDistrictForecast(items, code);
+  if (!found) {
+    throw new ApiError(`District "${district}" not found.`, 404);
+  }
+  return found;
 }
 
 export async function fetchBreedingAreas(params?: {
@@ -137,26 +179,15 @@ export async function fetchBreedingAreas(params?: {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockBreedingAreas(params));
   }
-  const query = buildQuery({
-    district_id: params?.districtId,
-    habitat_type: params?.habitatType,
-    status: params?.status,
-  });
-  return request<BreedingArea[]>(`/maps/breeding-areas${query}`);
+  // Not in OpenAPI v0.1.0 — keep mock until contract extends.
+  return mockDelay(getMockBreedingAreas(params));
 }
 
 export async function fetchReports(filters?: ReportFilters): Promise<CitizenReport[]> {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockReports(filters));
   }
-  const query = buildQuery({
-    search: filters?.search,
-    district_id: filters?.districtId,
-    status: filters?.status,
-    priority: filters?.priority,
-    cnn_result: filters?.cnnResult,
-  });
-  return request<CitizenReport[]>(`/reports${query}`);
+  return mockDelay(getMockReports(filters));
 }
 
 export async function fetchReportById(id: string): Promise<CitizenReport> {
@@ -167,7 +198,11 @@ export async function fetchReportById(id: string): Promise<CitizenReport> {
     }
     return mockDelay(found);
   }
-  return request<CitizenReport>(`/reports/${encodeURIComponent(id)}`);
+  const found = getMockReportById(id);
+  if (!found) {
+    throw new ApiError(`Citizen report "${id}" not found.`, 404);
+  }
+  return mockDelay(found);
 }
 
 export async function updateReportStatus(input: UpdateReportStatusInput): Promise<CitizenReport> {
@@ -178,28 +213,14 @@ export async function updateReportStatus(input: UpdateReportStatusInput): Promis
     }
     return mockDelay(updated, 250);
   }
-  return request<CitizenReport>(`/reports/${encodeURIComponent(input.id)}/status`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      status: input.status,
-      assigned_unit: input.assignedUnit,
-      note: input.note,
-    }),
-  });
+  throw new ApiError("Report status updates require backend support (not in OpenAPI v0.1.0 live path).", 501);
 }
 
 export async function fetchAlerts(filters?: AlertFilters): Promise<Alert[]> {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockAlerts(filters));
   }
-  const query = buildQuery({
-    search: filters?.search,
-    severity: filters?.severity,
-    category: filters?.category,
-    status: filters?.status,
-    district_id: filters?.districtId,
-  });
-  return request<Alert[]>(`/alerts${query}`);
+  return mockDelay(getMockAlerts(filters));
 }
 
 export async function updateAlertStatus(input: UpdateAlertStatusInput): Promise<Alert> {
@@ -210,12 +231,5 @@ export async function updateAlertStatus(input: UpdateAlertStatusInput): Promise<
     }
     return mockDelay(updated, 220);
   }
-  return request<Alert>(`/alerts/${encodeURIComponent(input.id)}/status`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      status: input.status,
-      acknowledged_by: input.acknowledgedBy,
-    }),
-  });
+  throw new ApiError("Alert status updates require backend support (not in OpenAPI v0.1.0 live path).", 501);
 }
-
