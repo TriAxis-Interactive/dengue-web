@@ -16,6 +16,13 @@ const LABELS: { value: OpenApiCnnLabel; label: string }[] = [
   { value: "invalid_image", label: "Invalid image" },
 ];
 
+const VALID_LABELS = new Set<string>(LABELS.map((o) => o.value));
+
+function parseCnnLabel(value: string | undefined): OpenApiCnnLabel | undefined {
+  if (!value || !VALID_LABELS.has(value)) return undefined;
+  return value as OpenApiCnnLabel;
+}
+
 export function CnnLabelReviewPanel({
   report,
   modelLabel,
@@ -28,8 +35,9 @@ export function CnnLabelReviewPanel({
   alreadyReviewed?: boolean;
 }) {
   const qc = useQueryClient();
+  const knownModelLabel = parseCnnLabel(modelLabel);
   const [selected, setSelected] = useState<OpenApiCnnLabel>(
-    (modelLabel as OpenApiCnnLabel) || "uncertain"
+    knownModelLabel ?? "uncertain"
   );
   const [notes, setNotes] = useState("");
   const [done, setDone] = useState(Boolean(alreadyReviewed));
@@ -38,7 +46,10 @@ export function CnnLabelReviewPanel({
     mutationFn: () =>
       submitCnnLabelReview(report.id, {
         correctedLabel: selected,
-        action: selected === modelLabel ? "confirm" : "relabel",
+        action:
+          knownModelLabel !== undefined && selected === knownModelLabel
+            ? "confirm"
+            : "relabel",
         notes: notes.trim() || undefined,
         reviewer: "web_authority",
       }),
@@ -75,7 +86,10 @@ export function CnnLabelReviewPanel({
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         <p className="text-muted-foreground">
-          Model: <span className="font-medium text-foreground">{modelLabel || "—"}</span>
+          Model:{" "}
+          <span className="font-medium text-foreground">
+            {knownModelLabel ?? (modelLabel ? `${modelLabel} (unrecognized)` : "—")}
+          </span>
           {typeof modelConfidence === "number"
             ? ` · ${Math.round(modelConfidence * 100)}%`
             : null}
