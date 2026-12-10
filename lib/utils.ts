@@ -68,9 +68,9 @@ export function formatRelativeTime(isoString: string): string {
 
 export function getRiskMeta(level: RiskLevel) {
   switch (level) {
-    case "critical":
+    case "very_high":
       return {
-        label: "Critical",
+        label: "Very high",
         color: "#B91C1C",
         fill: "#EF4444",
         badgeClass: "border-red-200 bg-red-50 text-red-800",

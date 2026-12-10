@@ -41,8 +41,9 @@ Prefer OpenAPI codegen from that tag; until then use `@dengue-aware/shared` enum
 
 1. Set `NEXT_PUBLIC_API_BASE_URL` (see `.env.example`) to the backend `/v1` base.
 2. Set `NEXT_PUBLIC_USE_MOCK_DATA=false` to connect to the live FastAPI backend (defaults to `true` for standalone UI development with Sri Lanka demo data).
-3. Send `Authorization: Bearer <JWT>` on protected routes.
-4. Use only public OpenAPI endpoints (`/health`, `/forecasts`, `/forecasts/{districtCode}`, `/reports`, `/reports/{reportId}`, `/reports/{reportId}/cnn`, `/alerts`) — never `/internal/ml/*`.
+3. Live forecasts call `GET /forecasts?horizonDays=7|14|28` and adapt OpenAPI `Forecast` → dashboard `DistrictForecast` (`lib/forecast-adapter.ts`). Risk uses OpenAPI `very_high` (not `critical`).
+4. Send `Authorization: Bearer <JWT>` when backend requires it (forecast GETs currently work without JWT for local verify).
+5. Use only public OpenAPI endpoints for live data — never `/internal/ml/*`. Non-contract mock routes stay mock-only until a later tag.
 
 ## Branch naming
 

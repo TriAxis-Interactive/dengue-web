@@ -107,7 +107,7 @@ export default function DashboardPage() {
             <StatCard
               label="High & Critical Divisions"
               value={`${data.highRiskDistrictsCount} / 26`}
-              subtitle={`${data.criticalDistrictsCount} critical tier`}
+              subtitle={`${data.criticalDistrictsCount} very-high tier`}
               icon={ShieldAlert}
               tone="critical"
             />

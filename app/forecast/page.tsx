@@ -70,7 +70,7 @@ export default function ForecastPage() {
     (acc, d) => acc + (horizon === "4w" ? d.predicted4WeekCases : d.predictedNextWeekCases),
     0
   );
-  const criticalCount = filtered.filter((d) => d.riskLevel === "critical").length;
+  const criticalCount = filtered.filter((d) => d.riskLevel === "very_high").length;
 
   return (
     <div className="space-y-6">
@@ -127,7 +127,7 @@ export default function ForecastPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Risk Tiers</SelectItem>
-              <SelectItem value="critical">Critical</SelectItem>
+              <SelectItem value="very_high">Very high</SelectItem>
               <SelectItem value="high">High</SelectItem>
               <SelectItem value="moderate">Moderate</SelectItem>
               <SelectItem value="low">Low</SelectItem>
@@ -176,7 +176,7 @@ export default function ForecastPage() {
             <StatCard
               label="Filtered Districts"
               value={filtered.length}
-              subtitle={`${criticalCount} in critical tier`}
+              subtitle={`${criticalCount} in very-high tier`}
               icon={TrendingUp}
             />
             <StatCard

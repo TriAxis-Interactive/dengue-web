@@ -17,7 +17,7 @@ export default function IncidentsMapPage() {
   const completedTests = Math.max(1, totalTests - totalPending);
   const positivityPct = Math.round((totalPositive / completedTests) * 1000) / 10;
   const total4w = data?.reduce((sum, d) => sum + d.predicted4WeekCases, 0) ?? 0;
-  const criticalCount = data?.filter((d) => d.riskLevel === "critical").length ?? 0;
+  const criticalCount = data?.filter((d) => d.riskLevel === "very_high").length ?? 0;
 
   return (
     <div className="space-y-5">

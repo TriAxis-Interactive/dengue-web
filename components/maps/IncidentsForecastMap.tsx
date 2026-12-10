@@ -301,7 +301,7 @@ export function IncidentsForecastMap({ districts }: { districts: DistrictForecas
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Risk Tiers</SelectItem>
-                <SelectItem value="critical">Critical Risk</SelectItem>
+                <SelectItem value="very_high">Very high risk</SelectItem>
                 <SelectItem value="high">High Risk</SelectItem>
                 <SelectItem value="moderate">Moderate Risk</SelectItem>
                 <SelectItem value="low">Low Risk</SelectItem>
@@ -352,7 +352,7 @@ export function IncidentsForecastMap({ districts }: { districts: DistrictForecas
                   Division Risk Tier
                 </p>
                 <div className="mt-1.5 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
-                  {(["critical", "high", "moderate", "low"] as const).map((tier) => {
+                  {(["very_high", "high", "moderate", "low"] as const).map((tier) => {
                     const meta = getRiskMeta(tier);
                     return (
                       <div key={tier} className="flex items-center gap-1.5">
