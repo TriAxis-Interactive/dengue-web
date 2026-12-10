@@ -33,14 +33,16 @@ Public backend paths for this app: see `dengue-backend/README.md` (ssg1113). Org
 
 ## Pinned contract
 
-Pin `dengue-shared` tag **`v0.1.0`** (or newer). Prefer OpenAPI codegen; until then use `@dengue-aware/shared` enums from `dengue-shared/packages/ts`.
+Pinned: **`dengue-shared` git tag `v0.1.0`** ([ADR 008](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.0/docs/decisions/008-lock-openapi-v0.1.0-web-aligns.md)).  
+Repo: https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.0  
+Prefer OpenAPI codegen from that tag; until then use `@dengue-aware/shared` enums. Live UI must use OpenAPI paths/enums only (`RiskLevel` uses `very_high`, not `critical`). Mock-only routes (`/dashboard/summary`, `/maps/breeding-areas`, status PATCHes) are **not** in `v0.1.0` — align or drop them before going live.
 
 ## How this app gets data
 
 1. Set `NEXT_PUBLIC_API_BASE_URL` (see `.env.example`) to the backend `/v1` base.
 2. Set `NEXT_PUBLIC_USE_MOCK_DATA=false` to connect to the live FastAPI backend (defaults to `true` for standalone UI development with Sri Lanka demo data).
 3. Send `Authorization: Bearer <JWT>` on protected routes.
-4. Use only public endpoints (`/dashboard/summary`, `/forecasts`, `/maps/breeding-areas`, `/reports`, `/alerts`) — never `/internal/ml/*`.
+4. Use only public OpenAPI endpoints (`/health`, `/forecasts`, `/forecasts/{districtCode}`, `/reports`, `/reports/{reportId}`, `/reports/{reportId}/cnn`, `/alerts`) — never `/internal/ml/*`.
 
 ## Branch naming
 
