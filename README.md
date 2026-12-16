@@ -158,14 +158,9 @@ System narrative & forecast MAE plots: [`dengue-shared` README](https://github.c
 
 ---
 
-## Team ownership
+## Branches
 
-| GitHub | Role |
-|--------|------|
-| **ssg1113** | Primary owner — dashboard UI and backend data fetching |
-| **ashmax77** | Does not own this UI; coordinates when forecast/CNN contracts change |
-
-**Branches:** `web/<topic>` (e.g. `web/forecast-map`).
+`web/<topic>` (e.g. `web/forecast-map`).
 
 ---
 
