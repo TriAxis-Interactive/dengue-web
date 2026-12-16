@@ -17,7 +17,7 @@ The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interacti
 | Reports list / detail | Citizen reports + CNN overlay | Yes — `GET /reports` |
 | HITL CNN label review | Confirm / correct model labels | Yes — `POST …/cnn-review` |
 | Maps (incidents / breeding / reports) | Leaflet district & report views | Partial — geo from local JSON; breeding areas mock |
-| Alerts page | Priority signals UI | **Mock only** (`GET /alerts` not in backend v0.1.0 yet) |
+| Alerts page | Priority signals UI | **Mock only** (backend `GET /alerts` is an empty stub) |
 | Guide | In-app guidance content | Static / local |
 
 Default for local UI work: **`NEXT_PUBLIC_USE_MOCK_DATA=true`** (Sri Lanka demo data). Set to `false` to hit a running backend.
@@ -143,7 +143,7 @@ App: `http://localhost:3000`.
 | `NEXT_PUBLIC_API_BASE_URL` | Backend `/v1` base (default `http://localhost:8000/v1`) |
 | `NEXT_PUBLIC_USE_MOCK_DATA` | `true` = demo data; `false` = live backend |
 
-With live mode, start `dengue-backend` (and publish forecasts / CNN from `dengue-ml` as needed). CORS must allow `http://localhost:3000`.
+With live mode (`NEXT_PUBLIC_USE_MOCK_DATA=false`), the dashboard reads forecasts, reports, CNN, and HITL from `dengue-backend` only — never S3 or `/internal/ml/*`. Alerts stay on mock data until a real alert producer exists. CORS must allow `http://localhost:3000`.
 
 ---
 
@@ -185,6 +185,6 @@ System narrative & forecast MAE plots: [`dengue-shared` README](https://github.c
 | Live forecast + report integration | Done (behind mock flag) |
 | HITL CNN review panel | Done |
 | Maps with local geo | Done; breeding layers mock |
-| Alerts vs live API | UI ready; waiting on backend `GET /alerts` |
+| Alerts vs live API | UI ready; live mode still uses mock alerts (backend stub is empty) |
 | Automated UI tests | Pending |
 | `@dengue-aware/shared` npm pin | Pending (manual OpenAPI types today) |

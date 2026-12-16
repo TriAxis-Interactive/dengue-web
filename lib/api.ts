@@ -276,6 +276,7 @@ export async function fetchAlerts(filters?: AlertFilters): Promise<Alert[]> {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockAlerts(filters));
   }
+  // Backend GET /alerts is an empty v0.1.0 stub; keep demo alerts until a producer exists.
   return mockDelay(getMockAlerts(filters));
 }
 
