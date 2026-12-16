@@ -4,7 +4,7 @@ Authority-facing **dashboard** for the Dengue Early-Warning system (Sri Lanka).
 
 Health officials use this Next.js app to review **district forecasts**, **citizen breeding-site reports**, **CNN habitat scores**, and **maps** in one place—so they can prioritize field action.
 
-The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Contract pin: [`dengue-shared` `v0.1.0`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.0).
+The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Live mode requires officer `POST /auth/login` (OpenAPI `0.1.2`). Last tagged pin: [`dengue-shared` `v0.1.1`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.1).
 
 ---
 
@@ -17,10 +17,10 @@ The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interacti
 | Reports list / detail | Citizen reports + CNN overlay | Yes — `GET /reports` |
 | HITL CNN label review | Confirm / correct model labels | Yes — `POST …/cnn-review` |
 | Maps (incidents / breeding / reports) | Leaflet district & report views | Partial — geo from local JSON; breeding areas mock |
-| Alerts page | Priority signals UI | **Mock only** (backend `GET /alerts` is an empty stub) |
+| Alerts page | Priority signals UI | Yes — live `GET /alerts`; mock mode keeps demo alerts |
 | Guide | In-app guidance content | Static / local |
 
-Default for local UI work: **`NEXT_PUBLIC_USE_MOCK_DATA=true`** (Sri Lanka demo data). Set to `false` to hit a running backend.
+Default for local UI work: **`NEXT_PUBLIC_USE_MOCK_DATA=true`** (Sri Lanka demo data, no login). Set to `false` to hit a running backend; unauthenticated live routes redirect to `/login`.
 
 ---
 
@@ -64,7 +64,7 @@ Default for local UI work: **`NEXT_PUBLIC_USE_MOCK_DATA=true`** (Sri Lanka demo 
 
 ### 4. Alerts & guide
 
-- `/alerts` UI exists but **`fetchAlerts` stays on mock data** — backend has not shipped `GET /alerts` yet.  
+- Live `/alerts` uses `GET /alerts`. Mock mode keeps demo alerts without login.  
 - `/guide` serves explanatory content for operators.
 
 ### 5. Demo imagery (mock mode)
@@ -143,13 +143,13 @@ App: `http://localhost:3000`.
 | `NEXT_PUBLIC_API_BASE_URL` | Backend `/v1` base (default `http://localhost:8000/v1`) |
 | `NEXT_PUBLIC_USE_MOCK_DATA` | `true` = demo data; `false` = live backend |
 
-With live mode (`NEXT_PUBLIC_USE_MOCK_DATA=false`), the dashboard reads forecasts, reports, CNN, and HITL from `dengue-backend` only — never S3 or `/internal/ml/*`. Alerts stay on mock data until a real alert producer exists. CORS must allow `http://localhost:3000`.
+With live mode (`NEXT_PUBLIC_USE_MOCK_DATA=false`), sign in as an officer first. The dashboard then reads forecasts, reports, CNN, HITL, and alerts from `dengue-backend` only — never S3 or `/internal/ml/*`. CORS must allow `http://localhost:3000`.
 
 ---
 
 ## Pinned contract
 
-**`dengue-shared` tag [`v0.1.0`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.0)** ([ADR 008](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.0/docs/decisions/008-lock-openapi-v0.1.0-web-aligns.md)).
+**`dengue-shared` tag [`v0.1.1`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.1)** ([ADR 012](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.1/docs/decisions/012-openapi-v0.1.1-hitl-media.md)).
 
 Prefer OpenAPI codegen from that tag; until then shared shapes live in `types/openapi.ts` / adapters.  
 **Not in v0.1.0 (stay mock or disabled in live mode):** `/dashboard/summary`, `/maps/breeding-areas`, report/alert status PATCHes.

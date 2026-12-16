@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   Bell,
@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { isMockMode } from "@/lib/api";
+import { isMockMode, logout } from "@/lib/api";
 import { useAlerts } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -53,11 +53,16 @@ function getPageTitle(pathname: string): string {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const { data: alerts } = useAlerts({ status: "active" });
+  const { data: alerts } = useAlerts({ status: "active" }, pathname !== "/login");
 
   const activeAlertsCount = alerts?.length ?? 0;
   const mockMode = isMockMode();
+
+  if (pathname === "/login") {
+    return <>{children}</>;
+  }
 
   const overviewItems: NavItem[] = [
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -222,6 +227,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               {mockMode ? "Demo Mode" : "Live API"}
             </Badge>
+            {!mockMode ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  logout();
+                  router.replace("/login");
+                }}
+              >
+                Sign out
+              </Button>
+            ) : null}
           </div>
         </header>
 

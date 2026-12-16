@@ -81,10 +81,11 @@ export function useUpdateReportStatus() {
   });
 }
 
-export function useAlerts(filters?: AlertFilters) {
+export function useAlerts(filters?: AlertFilters, enabled = true) {
   return useQuery({
     queryKey: queryKeys.alerts(filters),
     queryFn: () => fetchAlerts(filters),
+    enabled,
   });
 }
 

@@ -40,6 +40,13 @@ let authToken: string | null = null;
 
 export function setAuthToken(token: string | null): void {
   authToken = token;
+  if (typeof window !== "undefined") {
+    if (token) {
+      window.localStorage.setItem("dengue_auth_token", token);
+    } else {
+      window.localStorage.removeItem("dengue_auth_token");
+    }
+  }
 }
 
 export function getAuthToken(): string | null {
@@ -48,6 +55,29 @@ export function getAuthToken(): string | null {
     return window.localStorage.getItem("dengue_auth_token");
   }
   return null;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  tokenType: "Bearer";
+  role: "citizen" | "officer";
+  expiresIn: number;
+}
+
+export async function login(username: string, password: string): Promise<LoginResponse> {
+  const result = await request<LoginResponse>("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ username, password }),
+  });
+  if (result.role !== "officer") {
+    throw new ApiError("Officer login is required for the authority dashboard.", 403);
+  }
+  setAuthToken(result.accessToken);
+  return result;
+}
+
+export function logout(): void {
+  setAuthToken(null);
 }
 
 export function isMockMode(): boolean {
@@ -82,7 +112,7 @@ function buildQuery(params: Record<string, string | undefined>): string {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const token = getAuthToken();
+  const token = path === "/auth/login" ? null : getAuthToken();
   const headers = new Headers(init?.headers);
   headers.set("Content-Type", "application/json");
   if (token) {

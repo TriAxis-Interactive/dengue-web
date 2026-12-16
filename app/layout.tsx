@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/layout/AppShell";
+import { RequireAuth } from "@/components/auth/RequireAuth";
 
 export const metadata: Metadata = {
   title: "Dengue Early-Warning System | Sri Lanka",
@@ -22,7 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans">
         <Providers>
-          <AppShell>{children}</AppShell>
+          <RequireAuth>
+            <AppShell>{children}</AppShell>
+          </RequireAuth>
         </Providers>
       </body>
     </html>
