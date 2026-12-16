@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --experimental-loader ./tests/alias-loader.mjs --test tests/district-ids.test.ts tests/alert-adapter.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.11",

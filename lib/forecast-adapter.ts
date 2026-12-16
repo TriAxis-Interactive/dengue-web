@@ -61,7 +61,7 @@ export function openApiForecastsToDistrictForecasts(items: OpenApiForecast[]): D
     const generatedAt = primary.generatedAt;
 
     out.push({
-      id: meta.code.toLowerCase(),
+      id: meta.code,
       order: index + 1,
       name: meta.name,
       province: meta.province,

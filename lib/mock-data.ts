@@ -36,7 +36,7 @@ interface DistrictSeed {
 const DISTRICT_SEEDS: DistrictSeed[] = [
   // Western Province (1–3)
   {
-    id: "colombo",
+    id: "COL",
     order: 1,
     name: "Colombo",
     province: "Western",
@@ -55,7 +55,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 14,
   },
   {
-    id: "gampaha",
+    id: "GAM",
     order: 2,
     name: "Gampaha",
     province: "Western",
@@ -74,7 +74,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 11,
   },
   {
-    id: "kalutara",
+    id: "KAL",
     order: 3,
     name: "Kalutara",
     province: "Western",
@@ -94,7 +94,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Central Province (4–6)
   {
-    id: "kandy",
+    id: "KAN",
     order: 4,
     name: "Kandy",
     province: "Central",
@@ -113,7 +113,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 9,
   },
   {
-    id: "matale",
+    id: "MAT",
     order: 5,
     name: "Matale",
     province: "Central",
@@ -132,7 +132,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 4,
   },
   {
-    id: "nuwara-eliya",
+    id: "NUE",
     order: 6,
     name: "Nuwara Eliya",
     province: "Central",
@@ -152,7 +152,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Southern Province (7–9)
   {
-    id: "galle",
+    id: "GAL",
     order: 7,
     name: "Galle",
     province: "Southern",
@@ -171,7 +171,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 6,
   },
   {
-    id: "matara",
+    id: "MTR",
     order: 8,
     name: "Matara",
     province: "Southern",
@@ -190,7 +190,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 5,
   },
   {
-    id: "hambantota",
+    id: "HAM",
     order: 9,
     name: "Hambantota",
     province: "Southern",
@@ -210,7 +210,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Northern Province (10–14)
   {
-    id: "jaffna",
+    id: "JAF",
     order: 10,
     name: "Jaffna",
     province: "Northern",
@@ -229,7 +229,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 6,
   },
   {
-    id: "kilinochchi",
+    id: "KIL",
     order: 11,
     name: "Kilinochchi",
     province: "Northern",
@@ -248,7 +248,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 2,
   },
   {
-    id: "mannar",
+    id: "MAN",
     order: 12,
     name: "Mannar",
     province: "Northern",
@@ -267,7 +267,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 2,
   },
   {
-    id: "mullaitivu",
+    id: "MUL",
     order: 13,
     name: "Mullaitivu",
     province: "Northern",
@@ -286,7 +286,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 2,
   },
   {
-    id: "vavuniya",
+    id: "VAV",
     order: 14,
     name: "Vavuniya",
     province: "Northern",
@@ -306,7 +306,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Eastern Province (15–18)
   {
-    id: "trincomalee",
+    id: "TRI",
     order: 15,
     name: "Trincomalee",
     province: "Eastern",
@@ -325,7 +325,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 4,
   },
   {
-    id: "batticaloa",
+    id: "BAT",
     order: 16,
     name: "Batticaloa",
     province: "Eastern",
@@ -344,7 +344,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 5,
   },
   {
-    id: "ampara",
+    id: "AMP",
     order: 17,
     name: "Ampara",
     province: "Eastern",
@@ -383,7 +383,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // North Western Province (19–20)
   {
-    id: "kurunegala",
+    id: "KUR",
     order: 19,
     name: "Kurunegala",
     province: "North Western",
@@ -402,7 +402,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 7,
   },
   {
-    id: "puttalam",
+    id: "PUT",
     order: 20,
     name: "Puttalam",
     province: "North Western",
@@ -422,7 +422,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // North Central Province (21–22)
   {
-    id: "anuradhapura",
+    id: "ANU",
     order: 21,
     name: "Anuradhapura",
     province: "North Central",
@@ -441,7 +441,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 5,
   },
   {
-    id: "polonnaruwa",
+    id: "POL",
     order: 22,
     name: "Polonnaruwa",
     province: "North Central",
@@ -461,7 +461,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Uva Province (23–24)
   {
-    id: "badulla",
+    id: "BAD",
     order: 23,
     name: "Badulla",
     province: "Uva",
@@ -480,7 +480,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 5,
   },
   {
-    id: "monaragala",
+    id: "MON",
     order: 24,
     name: "Monaragala",
     province: "Uva",
@@ -500,7 +500,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
   },
   // Sabaragamuwa Province (25–26)
   {
-    id: "ratnapura",
+    id: "RAT",
     order: 25,
     name: "Ratnapura",
     province: "Sabaragamuwa",
@@ -519,7 +519,7 @@ const DISTRICT_SEEDS: DistrictSeed[] = [
     testingLabsCount: 6,
   },
   {
-    id: "kegalle",
+    id: "KEG",
     order: 26,
     name: "Kegalle",
     province: "Sabaragamuwa",
@@ -674,7 +674,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-COL-01",
     name: "Dematagoda Rail Yard & Drainage Corridor",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Colombo Municipal Council (D2)",
     lat: 6.9355,
@@ -693,7 +693,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-COL-02",
     name: "Wellawatte Canal Bank Construction Cluster",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Dehiwala-Mt. Lavinia MOH",
     lat: 6.8741,
@@ -712,7 +712,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-COL-03",
     name: "Kolonnawa Low-Lying Marsh Fringe",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Kolonnawa MOH",
     lat: 6.9328,
@@ -731,7 +731,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-GAM-01",
     name: "Kelaniya Industrial Tire & Scrap Depot",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Kelaniya MOH",
     lat: 6.9553,
@@ -750,7 +750,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-GAM-02",
     name: "Negombo Lagoon Boatyard & Containers",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Negombo MOH",
     lat: 7.2083,
@@ -769,7 +769,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-GAM-03",
     name: "Kadawatha Highway Interchange Runoff Basin",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Mahara MOH",
     lat: 7.0014,
@@ -788,7 +788,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-KAN-01",
     name: "Peradeniya Bus Stand & Market Drain",
-    districtId: "kandy",
+    districtId: "KAN",
     districtName: "Kandy",
     mohArea: "Gangawata Korale MOH",
     lat: 7.2695,
@@ -807,7 +807,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-KAN-02",
     name: "Katugastota Riverbank Storage Yard",
-    districtId: "kandy",
+    districtId: "KAN",
     districtName: "Kandy",
     mohArea: "Akurana MOH",
     lat: 7.3335,
@@ -826,7 +826,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-BAT-01",
     name: "Kallady Lagoon Fringe & Canal Culvert",
-    districtId: "batticaloa",
+    districtId: "BAT",
     districtName: "Batticaloa",
     mohArea: "Batticaloa MOH",
     lat: 7.7102,
@@ -845,7 +845,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-BAT-02",
     name: "Eravur Market & Abandoned Lot",
-    districtId: "batticaloa",
+    districtId: "BAT",
     districtName: "Batticaloa",
     mohArea: "Eravur MOH",
     lat: 7.7745,
@@ -864,7 +864,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-KAL-01",
     name: "Panadura Railway Quarters Drainage",
-    districtId: "kalutara",
+    districtId: "KAL",
     districtName: "Kalutara",
     mohArea: "Panadura MOH",
     lat: 6.7132,
@@ -883,7 +883,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-RAT-01",
     name: "Kuruwita Gem Pit & Peri-Urban Cluster",
-    districtId: "ratnapura",
+    districtId: "RAT",
     districtName: "Ratnapura",
     mohArea: "Kuruwita MOH",
     lat: 6.7742,
@@ -902,7 +902,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-GAL-01",
     name: "Karapitiya Hospital Perimeter Construction",
-    districtId: "galle",
+    districtId: "GAL",
     districtName: "Galle",
     mohArea: "Bope-Poddala MOH",
     lat: 6.0672,
@@ -921,7 +921,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-JAF-01",
     name: "Nallur Temple Approach & Pond Basin",
-    districtId: "jaffna",
+    districtId: "JAF",
     districtName: "Jaffna",
     mohArea: "Jaffna MOH",
     lat: 9.6745,
@@ -940,7 +940,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-KUR-01",
     name: "Kurunegala Lake Spillway & Shrub Verge",
-    districtId: "kurunegala",
+    districtId: "KUR",
     districtName: "Kurunegala",
     mohArea: "Kurunegala MOH",
     lat: 7.491,
@@ -959,7 +959,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-TRI-01",
     name: "China Bay Dockyard Scrap Compound",
-    districtId: "trincomalee",
+    districtId: "TRI",
     districtName: "Trincomalee",
     mohArea: "Trincomalee MOH",
     lat: 8.5542,
@@ -978,7 +978,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-MAT-01",
     name: "Matara Fort Seaside Drain Network",
-    districtId: "matara",
+    districtId: "MTR",
     districtName: "Matara",
     mohArea: "Matara MOH",
     lat: 5.9485,
@@ -997,7 +997,7 @@ const INITIAL_BREEDING_AREAS: BreedingArea[] = [
   {
     id: "BA-KEG-01",
     name: "Mawanella Town Market Back-Alley",
-    districtId: "kegalle",
+    districtId: "KEG",
     districtName: "Kegalle",
     mohArea: "Mawanella MOH",
     lat: 7.2535,
@@ -1021,7 +1021,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Stacked vehicle tires holding rainwater behind Dematagoda depot",
     description:
       "Over 15 discarded truck tires and an open blue barrel accumulating dark stagnant water beside a residential lane.",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Colombo Municipal Council (D2)",
     address: "No. 48, Baseline Lane South, Dematagoda, Colombo 09",
@@ -1077,7 +1077,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Flooded basement pit at unfinished apartment block in Kelaniya",
     description:
       "Construction stalled for three weeks; basement slab holds ~25cm of rainwater with visible mosquito larvae.",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Kelaniya MOH",
     address: "112 Biyagama Road, Peliyagoda, Gampaha",
@@ -1128,7 +1128,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Clogged roadside storm drain backing up near Nugegoda junction",
     description:
       "Plastic bottles and silt blocking concrete roadside drain outside school perimeter.",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Nugegoda MOH",
     address: "High Level Road, Near Anula Vidyalaya, Nugegoda",
@@ -1179,7 +1179,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Uncovered blue water storage drums in Peradeniya lane",
     description:
       "Three open 200L drums and terracotta pots collecting rainwater behind commercial row.",
-    districtId: "kandy",
+    districtId: "KAN",
     districtName: "Kandy",
     mohArea: "Gangawata Korale MOH",
     address: "74 Galaha Road, Peradeniya, Kandy",
@@ -1222,7 +1222,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Stagnant canal margin with coconut husks in Kallady",
     description:
       "Slow-moving canal section blocked by vegetation and coconut husks following monsoon showers.",
-    districtId: "batticaloa",
+    districtId: "BAT",
     districtName: "Batticaloa",
     mohArea: "Batticaloa MOH",
     address: "Kallady Bridge Approach, Batticaloa",
@@ -1258,7 +1258,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     title: "Cleared courtyard verification photo near Galle Fort",
     description:
       "Resident submitted follow-up photo confirming covered tank and dry paved courtyard.",
-    districtId: "galle",
+    districtId: "GAL",
     districtName: "Galle",
     mohArea: "Galle Municipal MOH",
     address: "19 Pedlar Street, Fort, Galle",
@@ -1295,7 +1295,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0406",
     title: "Abandoned tire pile beside auto workshop in Ratnapura",
     description: "Outdoor stack of worn lorry tires behind New Town service bay.",
-    districtId: "ratnapura",
+    districtId: "RAT",
     districtName: "Ratnapura",
     mohArea: "Ratnapura MC MOH",
     address: "Colombo Road, New Town, Ratnapura",
@@ -1338,7 +1338,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0405",
     title: "Open construction sump near Nallur Kovil Road",
     description: "Rainwater pooled inside unsealed foundation pit at commercial renovation.",
-    districtId: "jaffna",
+    districtId: "JAF",
     districtName: "Jaffna",
     mohArea: "Jaffna MOH",
     address: "Point Pedro Road, Nallur, Jaffna",
@@ -1373,7 +1373,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0404",
     title: "Blocked market gutter in Panadura town",
     description: "Stagnant water overflowing along fish market rear lane.",
-    districtId: "kalutara",
+    districtId: "KAL",
     districtName: "Kalutara",
     mohArea: "Panadura MOH",
     address: "Station Road, Panadura",
@@ -1407,7 +1407,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0403",
     title: "Uncovered rainwater collection drums in Negombo",
     description: "Household storage barrels left open after weekend rain.",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Negombo MOH",
     address: "Sea Street, Negombo",
@@ -1441,7 +1441,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0402",
     title: "False alarm: dry paved yard at Kurunegala school",
     description: "Submitted during community drill; yard and tank remain properly sealed.",
-    districtId: "kurunegala",
+    districtId: "KUR",
     districtName: "Kurunegala",
     mohArea: "Kurunegala MOH",
     address: "Negombo Road, Kurunegala",
@@ -1476,7 +1476,7 @@ const INITIAL_REPORTS: CitizenReport[] = [
     id: "RPT-2026-0401",
     title: "Canal embankment blockage near Wellawatte Station",
     description: "Stagnant pocket along canal concrete ledge trapping cups and husks.",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "Colombo Municipal Council (D4)",
     address: "Marine Drive, Wellawatte, Colombo 06",
@@ -1526,7 +1526,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "critical",
     category: "outbreak_threshold",
     status: "active",
-    districtId: "colombo",
+    districtId: "COL",
     districtName: "Colombo",
     mohArea: "CMC D2 & Kolonnawa MOH",
     triggerMetric: "564 weekly cases (+31.8% vs threshold)",
@@ -1545,7 +1545,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "critical",
     category: "forecast_surge",
     status: "active",
-    districtId: "batticaloa",
+    districtId: "BAT",
     districtName: "Batticaloa",
     mohArea: "Batticaloa & Eravur MOH",
     triggerMetric: "185 mm rainfall · +27% forecast surge",
@@ -1564,7 +1564,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "critical",
     category: "cnn_high_confidence",
     status: "active",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Kelaniya MOH",
     triggerMetric: "4 CNN alerts ≥ 88% confidence",
@@ -1582,7 +1582,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "high",
     category: "forecast_surge",
     status: "active",
-    districtId: "gampaha",
+    districtId: "GAM",
     districtName: "Gampaha",
     mohArea: "Kelaniya & Negombo MOH",
     triggerMetric: "18.5 incidence / 100k · +24% trend",
@@ -1600,7 +1600,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "high",
     category: "breeding_cluster",
     status: "acknowledged",
-    districtId: "kandy",
+    districtId: "KAN",
     districtName: "Kandy",
     mohArea: "Gangawata Korale MOH",
     triggerMetric: "Larval Index 18.0 · 248+ weekly cases",
@@ -1620,7 +1620,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "high",
     category: "weather_advisory",
     status: "active",
-    districtId: "jaffna",
+    districtId: "JAF",
     districtName: "Jaffna",
     mohArea: "Jaffna & Nallur MOH",
     triggerMetric: "174 mm 7d rain · 21.8 / 100k",
@@ -1638,7 +1638,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "high",
     category: "breeding_cluster",
     status: "acknowledged",
-    districtId: "ratnapura",
+    districtId: "RAT",
     districtName: "Ratnapura",
     mohArea: "Kuruwita MOH",
     triggerMetric: "Larval Index 20.2",
@@ -1657,7 +1657,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "medium",
     category: "outbreak_threshold",
     status: "active",
-    districtId: "kalutara",
+    districtId: "KAL",
     districtName: "Kalutara",
     mohArea: "Panadura MOH",
     triggerMetric: "+16% WoW admissions",
@@ -1674,7 +1674,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "medium",
     category: "breeding_cluster",
     status: "resolved",
-    districtId: "galle",
+    districtId: "GAL",
     districtName: "Galle",
     mohArea: "Bope-Poddala MOH",
     triggerMetric: "Larval Index 11.4 (cleared)",
@@ -1694,7 +1694,7 @@ const INITIAL_ALERTS: Alert[] = [
     severity: "low",
     category: "weather_advisory",
     status: "acknowledged",
-    districtId: "kurunegala",
+    districtId: "KUR",
     districtName: "Kurunegala",
     mohArea: "Kurunegala MOH",
     triggerMetric: "+9% 1-week forecast",
@@ -1721,8 +1721,13 @@ export function getMockForecasts(params?: { province?: string; riskLevel?: strin
 }
 
 export function getMockDistrictForecast(districtSlug: string): DistrictForecast | null {
-  const normalized = districtSlug.trim().toLowerCase();
-  return DISTRICT_FORECASTS.find((d) => d.id === normalized || d.name.toLowerCase() === normalized) ?? null;
+  const normalized = districtSlug.trim();
+  const upper = normalized.toUpperCase();
+  return (
+    DISTRICT_FORECASTS.find(
+      (d) => d.id === upper || d.id === normalized || d.name.toLowerCase() === normalized.toLowerCase()
+    ) ?? null
+  );
 }
 
 export function getMockBreedingAreas(params?: {

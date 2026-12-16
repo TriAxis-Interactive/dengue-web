@@ -32,6 +32,7 @@ import {
   mutateMockAlertStatus,
   mutateMockReportStatus,
 } from "@/lib/mock-data";
+import { openApiAlertToAlert, type OpenApiAlert } from "@/lib/alert-adapter";
 
 const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/v1").replace(/\/$/, "");
 const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA !== "false";
@@ -306,8 +307,27 @@ export async function fetchAlerts(filters?: AlertFilters): Promise<Alert[]> {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockAlerts(filters));
   }
-  // Backend GET /alerts is an empty v0.1.0 stub; keep demo alerts until a producer exists.
-  return mockDelay(getMockAlerts(filters));
+  const data = await request<{ items: OpenApiAlert[] }>("/alerts?pageSize=200");
+  let items = data.items.map(openApiAlertToAlert);
+  if (filters?.severity && filters.severity !== "all") {
+    items = items.filter((item) => item.severity === filters.severity);
+  }
+  if (filters?.category && filters.category !== "all") {
+    items = items.filter((item) => item.category === filters.category);
+  }
+  if (filters?.status && filters.status !== "all") {
+    items = items.filter((item) => item.status === filters.status);
+  }
+  if (filters?.districtId && filters.districtId !== "all") {
+    items = items.filter((item) => item.districtId === filters.districtId);
+  }
+  if (filters?.search && filters.search.trim().length > 0) {
+    const q = filters.search.trim().toLowerCase();
+    items = items.filter((item) =>
+      `${item.id} ${item.title} ${item.message} ${item.districtName}`.toLowerCase().includes(q)
+    );
+  }
+  return items;
 }
 
 export async function updateAlertStatus(input: UpdateAlertStatusInput): Promise<Alert> {
