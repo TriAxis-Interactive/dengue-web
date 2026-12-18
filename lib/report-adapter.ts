@@ -44,11 +44,18 @@ export interface OpenApiReport {
   cnnReview?: OpenApiCnnReview | null;
 }
 
+export const UI_STATUS_TO_OPENAPI: Record<string, string> = {
+  under_review: "analyzing",
+  verified: "analyzed",
+  resolved: "closed",
+  dismissed: "rejected",
+};
+
 const STATUS_MAP: Record<string, ReportStatus> = {
   submitted: "pending",
   queued: "pending",
   analyzing: "under_review",
-  analyzed: "under_review",
+  analyzed: "verified",
   rejected: "dismissed",
   closed: "resolved",
 };

@@ -17,10 +17,12 @@ import {
 } from "@/lib/forecast-adapter";
 import {
   openApiReportToCitizenReport,
+  UI_STATUS_TO_OPENAPI,
   type OpenApiCnnLabel,
   type OpenApiCnnReview,
   type OpenApiReport,
 } from "@/lib/report-adapter";
+import { citizenReportToBreedingArea } from "@/lib/report-map";
 import {
   getMockAlerts,
   getMockBreedingAreas,
@@ -216,8 +218,14 @@ export async function fetchBreedingAreas(params?: {
   if (USE_MOCK_DATA) {
     return mockDelay(getMockBreedingAreas(params));
   }
-  // Not in OpenAPI v0.1.0 — keep mock until contract extends.
-  return mockDelay(getMockBreedingAreas(params));
+  const reports = await fetchReports({
+    districtId: params?.districtId,
+  });
+  let areas = reports.map(citizenReportToBreedingArea);
+  if (params?.status && params.status !== "all") {
+    areas = areas.filter((area) => area.status === params.status);
+  }
+  return areas;
 }
 
 export async function fetchReports(filters?: ReportFilters): Promise<CitizenReport[]> {
@@ -300,7 +308,15 @@ export async function updateReportStatus(input: UpdateReportStatusInput): Promis
     }
     return mockDelay(updated, 250);
   }
-  throw new ApiError("Report status updates require backend support (not in OpenAPI v0.1.0 live path).", 501);
+  const openApiStatus = UI_STATUS_TO_OPENAPI[input.status];
+  if (!openApiStatus) {
+    throw new ApiError(`Report status "${input.status}" is not writable on the live API.`, 400);
+  }
+  const data = await request<OpenApiReport>(`/reports/${input.id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status: openApiStatus }),
+  });
+  return openApiReportToCitizenReport(data);
 }
 
 export async function fetchAlerts(filters?: AlertFilters): Promise<Alert[]> {
@@ -338,5 +354,9 @@ export async function updateAlertStatus(input: UpdateAlertStatusInput): Promise<
     }
     return mockDelay(updated, 220);
   }
-  throw new ApiError("Alert status updates require backend support (not in OpenAPI v0.1.0 live path).", 501);
+  const data = await request<OpenApiAlert>(`/alerts/${input.id}`, {
+    method: "PATCH",
+    body: JSON.stringify({ status: input.status }),
+  });
+  return openApiAlertToAlert(data);
 }
