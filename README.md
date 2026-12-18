@@ -4,7 +4,7 @@ Authority-facing **dashboard** for the Dengue Early-Warning system (Sri Lanka).
 
 Health officials use this Next.js app to review **district forecasts**, **citizen breeding-site reports**, **CNN habitat scores**, and **maps** in one place—so they can prioritize field action.
 
-The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Live mode requires officer `POST /auth/login`. Contract pin: [`dengue-shared` `v0.1.2`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.2).
+The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Live mode requires officer `POST /auth/login`. Contract pin: [`dengue-shared` `v0.1.3`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.3).
 
 ---
 
@@ -16,7 +16,7 @@ The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interacti
 | Forecast pages | 7 / 14 / 28-day district forecasts | Yes — `GET /forecasts` |
 | Reports list / detail | Citizen reports + CNN overlay | Yes — `GET /reports` |
 | HITL CNN label review | Confirm / correct model labels | Yes — `POST …/cnn-review` |
-| Maps (incidents / breeding / reports) | Leaflet district & report views | Partial — geo from local JSON; breeding areas mock |
+| Maps (incidents / breeding / reports) | Leaflet district & report views | Live breeding map plots `GET /reports` |
 | Alerts page | Priority signals UI | Yes — live `GET /alerts`; mock mode keeps demo alerts |
 | Guide | In-app guidance content | Static / local |
 
@@ -149,10 +149,10 @@ With live mode (`NEXT_PUBLIC_USE_MOCK_DATA=false`), sign in as an officer first.
 
 ## Pinned contract
 
-**`dengue-shared` tag [`v0.1.2`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.2)** ([ADR 013](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.2/docs/decisions/013-openapi-v0.1.2-login.md)).
+**`dengue-shared` tag [`v0.1.3`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.3)** ([ADR 014](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.3/docs/decisions/014-openapi-v0.1.3-triage.md)).
 
 Prefer OpenAPI codegen from that tag; until then shared shapes live in `types/openapi.ts` / adapters.  
-**Not in the live contract (stay mock or disabled in live mode):** `/dashboard/summary`, `/maps/breeding-areas`, report/alert status PATCHes.
+**Not in the live contract:** `/dashboard/summary` stays derived; `/maps/breeding-areas` is not a public route. Live breeding maps use `GET /reports`. Live triage uses `PATCH /reports/{id}` and `PATCH /alerts/{id}`.
 
 System narrative & forecast MAE plots: [`dengue-shared` README](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka#readme) · [`dengue-ml` README](https://github.com/TriAxis-Interactive/dengue-ml#readme).
 
@@ -179,7 +179,7 @@ System narrative & forecast MAE plots: [`dengue-shared` README](https://github.c
 | Next.js dashboard shell + navigation | Done |
 | Live forecast + report integration | Done (behind mock flag) |
 | HITL CNN review panel | Done |
-| Maps with local geo | Done; breeding layers mock |
-| Alerts vs live API | UI ready; live mode still uses mock alerts (backend stub is empty) |
+| Maps with local geo | Done; live breeding layers plot citizen reports |
+| Alerts vs live API | Live `GET /alerts` plus officer `PATCH /alerts/{id}` |
 | Automated UI tests | Pending |
 | `@dengue-aware/shared` npm pin | Pending (manual OpenAPI types today) |
