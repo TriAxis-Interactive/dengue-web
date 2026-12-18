@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { EmptyState, RiskBadge } from "@/components/ui/state-views";
 import { DISTRICT_OPTIONS } from "@/lib/mock-data";
+import { breedingMapTooltipLine } from "@/lib/report-map";
 import { formatDateTime, getHabitatLabel, getRiskMeta } from "@/lib/utils";
 import type { BreedingArea, BreedingAreaStatus, HabitatType } from "@/types";
 
@@ -23,7 +24,13 @@ const HABITAT_OPTIONS: { value: HabitatType; label: string }[] = [
   { value: "marsh_vegetation", label: "Peri-Urban Marsh" },
 ];
 
-export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
+export function BreedingAreasMap({
+  areas,
+  liveFromReports = false,
+}: {
+  areas: BreedingArea[];
+  liveFromReports?: boolean;
+}) {
   const [districtId, setDistrictId] = React.useState<string>("all");
   const [habitat, setHabitat] = React.useState<string>("all");
   const [status, setStatus] = React.useState<string>("all");
@@ -76,7 +83,7 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
         });
 
         const tooltipHtml = `<div style="font-weight:600;color:#0F172A">${area.name}</div>
-          <div style="font-size:11px;color:#475569">${area.districtName} · ${getHabitatLabel(area.habitatType)} · Score ${area.riskScore}/100</div>`;
+          <div style="font-size:11px;color:#475569">${breedingMapTooltipLine(area, Boolean(liveFromReports))}</div>`;
 
         radiusCircle.bindTooltip(tooltipHtml, { direction: "top" });
         pin.bindTooltip(tooltipHtml, { direction: "top" });
@@ -136,6 +143,7 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
             </SelectContent>
           </Select>
 
+          {liveFromReports ? null : (
           <Select value={habitat} onValueChange={setHabitat}>
             <SelectTrigger className="w-[190px] h-8 text-xs">
               <SelectValue placeholder="All Habitat Types" />
@@ -149,6 +157,7 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
               ))}
             </SelectContent>
           </Select>
+          )}
 
           <Select value={status} onValueChange={setStatus}>
             <SelectTrigger className="w-[165px] h-8 text-xs">
@@ -157,7 +166,7 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
             <SelectContent>
               <SelectItem value="all">All Statuses</SelectItem>
               <SelectItem value="active">Active Hazard</SelectItem>
-              <SelectItem value="under_treatment">Under Treatment</SelectItem>
+              {liveFromReports ? null : <SelectItem value="under_treatment">Under Treatment</SelectItem>}
               <SelectItem value="cleared">Cleared</SelectItem>
             </SelectContent>
           </Select>
@@ -182,7 +191,11 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
       {filteredAreas.length === 0 ? (
         <EmptyState
           title="No breeding areas match your filter criteria"
-          description="Try clearing the district, habitat type, or status filter."
+          description={
+            liveFromReports
+              ? "Try clearing the district or status filter."
+              : "Try clearing the district, habitat type, or status filter."
+          }
           actionLabel="Reset Filters"
           onAction={() => {
             setDistrictId("all");
@@ -235,10 +248,12 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
                       <p className="text-[10px] font-medium uppercase text-muted-foreground">Risk Score</p>
                       <p className="mt-0.5 text-lg font-bold tabular-nums">{selectedArea.riskScore}</p>
                     </div>
+                    {liveFromReports ? null : (
                     <div className="rounded-md border bg-slate-50 p-2">
                       <p className="text-[10px] font-medium uppercase text-muted-foreground">Larval Index</p>
                       <p className="mt-0.5 text-lg font-bold tabular-nums">{selectedArea.larvalIndex}</p>
                     </div>
+                    )}
                     <div className="rounded-md border bg-slate-50 p-2">
                       <p className="text-[10px] font-medium uppercase text-muted-foreground">Reports</p>
                       <p className="mt-0.5 text-lg font-bold tabular-nums">{selectedArea.nearbyReportsCount}</p>
@@ -247,9 +262,11 @@ export function BreedingAreasMap({ areas }: { areas: BreedingArea[] }) {
 
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <RiskBadge level={selectedArea.riskLevel} />
+                    {liveFromReports ? null : (
                     <Badge variant="outline">
                       <Bug className="h-3 w-3" /> {getHabitatLabel(selectedArea.habitatType)}
                     </Badge>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">

@@ -18,6 +18,7 @@ import {
   StatCard,
   TableSkeleton,
 } from "@/components/ui/state-views";
+import { alertTriageCaption } from "@/lib/alert-adapter";
 import { DISTRICT_OPTIONS } from "@/lib/mock-data";
 import { useAlerts, useUpdateAlertStatus } from "@/lib/queries";
 import { cn, formatDateTime, getAlertCategoryLabel, getAlertSeverityMeta } from "@/lib/utils";
@@ -208,13 +209,24 @@ export default function AlertsPage() {
 
                       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
                         <div className="text-xs text-muted-foreground">
-                          {alert.acknowledgedBy ? (
-                            <span>
-                              Acknowledged by <strong className="text-slate-700">{alert.acknowledgedBy}</strong>
-                              {alert.acknowledgedAt ? ` on ${formatDateTime(alert.acknowledgedAt)}` : ""}
-                            </span>
-                          ) : (
+                          {alert.status === "active" ? (
                             <span>Awaiting officer acknowledgment</span>
+                          ) : (
+                            <span>
+                              {alertTriageCaption(alert)}
+                              {alert.status === "acknowledged" && alert.acknowledgedAt
+                                ? ` on ${formatDateTime(alert.acknowledgedAt)}`
+                                : ""}
+                              {alert.status === "resolved" && alert.resolvedAt
+                                ? ` on ${formatDateTime(alert.resolvedAt)}`
+                                : ""}
+                              {alert.acknowledgedBy ? (
+                                <>
+                                  {" "}
+                                  by <strong className="text-slate-700">{alert.acknowledgedBy}</strong>
+                                </>
+                              ) : null}
+                            </span>
                           )}
                         </div>
 

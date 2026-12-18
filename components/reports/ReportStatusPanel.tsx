@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ReportStatusBadge } from "@/components/ui/state-views";
+import { isMockMode } from "@/lib/api";
+import { showLocalOnlyTriageFields } from "@/lib/live-triage-fields";
 import { useUpdateReportStatus } from "@/lib/queries";
 import { formatDateTime } from "@/lib/utils";
 import type { CitizenReport, ReportStatus } from "@/types";
@@ -29,6 +31,11 @@ export function ReportStatusPanel({ report }: { report: CitizenReport }) {
   const [savedBanner, setSavedBanner] = React.useState<string | null>(null);
 
   const mutation = useUpdateReportStatus();
+  const live = !isMockMode();
+  const showLocalFields = showLocalOnlyTriageFields(live);
+  const actions = live
+    ? STATUS_ACTIONS.filter((action) => action.status !== "action_dispatched")
+    : STATUS_ACTIONS;
 
   React.useEffect(() => {
     setAssignedUnit(report.assignedUnit ?? "");
@@ -65,6 +72,7 @@ export function ReportStatusPanel({ report }: { report: CitizenReport }) {
       </CardHeader>
 
       <CardContent className="space-y-4">
+        {showLocalFields ? (
         <div className="space-y-1.5">
           <label htmlFor="assigned-unit" className="text-xs font-medium text-slate-700">
             Assigned PHI / MOH Field Unit
@@ -76,7 +84,9 @@ export function ReportStatusPanel({ report }: { report: CitizenReport }) {
             placeholder="e.g., CMC Vector Control Squad B"
           />
         </div>
+        ) : null}
 
+        {showLocalFields ? (
         <div className="space-y-1.5">
           <label htmlFor="review-note" className="text-xs font-medium text-slate-700">
             Official Inspection / Action Note
@@ -90,11 +100,12 @@ export function ReportStatusPanel({ report }: { report: CitizenReport }) {
             className="w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         </div>
+        ) : null}
 
         <div className="space-y-2">
           <p className="text-xs font-medium text-slate-700">Update Workflow Status</p>
           <div className="flex flex-wrap gap-2">
-            {STATUS_ACTIONS.map((action) => {
+            {actions.map((action) => {
               const Icon = action.icon;
               const isCurrent = report.status === action.status;
               return (
@@ -119,7 +130,7 @@ export function ReportStatusPanel({ report }: { report: CitizenReport }) {
           </div>
         </div>
 
-        {note.trim().length > 0 ? (
+        {!live && note.trim().length > 0 ? (
           <Button
             type="button"
             size="sm"

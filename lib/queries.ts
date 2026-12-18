@@ -12,6 +12,7 @@ import {
   updateAlertStatus,
   updateReportStatus,
 } from "@/lib/api";
+import { QUERY_PREFIXES_AFTER_REPORT_STATUS } from "@/lib/query-invalidation";
 import type { AlertFilters, ReportFilters } from "@/types";
 
 export const queryKeys = {
@@ -74,9 +75,10 @@ export function useUpdateReportStatus() {
   return useMutation({
     mutationFn: updateReportStatus,
     onSuccess: (updated) => {
-      queryClient.invalidateQueries({ queryKey: ["reports"] });
+      for (const prefix of QUERY_PREFIXES_AFTER_REPORT_STATUS) {
+        queryClient.invalidateQueries({ queryKey: [prefix] });
+      }
       queryClient.setQueryData(queryKeys.reportDetail(updated.id), updated);
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
     },
   });
 }

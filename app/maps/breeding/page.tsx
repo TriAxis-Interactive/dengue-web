@@ -5,6 +5,7 @@ import { MapSectionNav } from "@/components/maps/MapSectionNav";
 import { DynamicBreedingAreasMap } from "@/components/maps/MapWrappers";
 import { ErrorState, LoadingCardsSkeleton, PageHeader, StatCard } from "@/components/ui/state-views";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isMockMode } from "@/lib/api";
 import { useBreedingAreas } from "@/lib/queries";
 
 export default function BreedingAreasMapPage() {
@@ -13,6 +14,7 @@ export default function BreedingAreasMapPage() {
   const activeCount = data?.filter((a) => a.status === "active").length ?? 0;
   const treatmentCount = data?.filter((a) => a.status === "under_treatment").length ?? 0;
   const clearedCount = data?.filter((a) => a.status === "cleared").length ?? 0;
+  const live = !isMockMode();
 
   return (
     <div className="space-y-5">
@@ -32,7 +34,7 @@ export default function BreedingAreasMapPage() {
         <ErrorState message={error?.message} onRetry={() => refetch()} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className={`grid gap-4 ${live ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
             <StatCard
               label="Active Breeding Zones"
               value={activeCount}
@@ -40,6 +42,7 @@ export default function BreedingAreasMapPage() {
               icon={ShieldAlert}
               tone="critical"
             />
+            {live ? null : (
             <StatCard
               label="Under Treatment"
               value={treatmentCount}
@@ -47,6 +50,7 @@ export default function BreedingAreasMapPage() {
               icon={Bug}
               tone="warning"
             />
+            )}
             <StatCard
               label="Cleared & Verified"
               value={clearedCount}
@@ -56,7 +60,7 @@ export default function BreedingAreasMapPage() {
             />
           </div>
 
-          <DynamicBreedingAreasMap areas={data ?? []} />
+          <DynamicBreedingAreasMap areas={data ?? []} liveFromReports={live} />
         </>
       )}
     </div>

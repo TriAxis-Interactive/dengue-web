@@ -12,6 +12,7 @@ import {
 import { ErrorState, PageHeader } from "@/components/ui/state-views";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { isMockMode } from "@/lib/api";
 import { useBreedingAreas, useForecasts, useReports } from "@/lib/queries";
 
 function MapsHubContent() {
@@ -67,7 +68,7 @@ function MapsHubContent() {
           ) : breedingQuery.isError ? (
             <ErrorState message={breedingQuery.error?.message} onRetry={() => breedingQuery.refetch()} />
           ) : (
-            <DynamicBreedingAreasMap areas={breedingQuery.data ?? []} />
+            <DynamicBreedingAreasMap areas={breedingQuery.data ?? []} liveFromReports={!isMockMode()} />
           )}
         </TabsContent>
 

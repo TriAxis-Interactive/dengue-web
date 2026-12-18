@@ -27,5 +27,38 @@ describe("live alert mapping", () => {
     assert.equal(critical.districtName, "Colombo");
     assert.equal(warning.severity, "high");
     assert.equal(warning.districtId, "GAM");
+    assert.equal(critical.status, "active");
+  });
+
+  it("maps acknowledged alert status from the live API", () => {
+    const acked = openApiAlertToAlert({
+      id: "a-3",
+      level: "warning",
+      title: "t",
+      message: "m",
+      createdAt: "2026-12-18T06:00:00Z",
+      status: "acknowledged",
+      acknowledgedAt: "2026-12-18T07:00:00Z",
+    });
+    assert.equal(acked.status, "acknowledged");
+    assert.equal(acked.acknowledgedAt, "2026-12-18T07:00:00Z");
+  });
+
+  it("captions acknowledged alerts from status instead of a missing officer name", async () => {
+    const { alertTriageCaption } = await import("../lib/alert-adapter");
+    const acked = openApiAlertToAlert({
+      id: "a-3",
+      level: "warning",
+      title: "t",
+      message: "m",
+      createdAt: "2026-12-18T06:00:00Z",
+      status: "acknowledged",
+      acknowledgedAt: "2026-12-18T07:00:00Z",
+    });
+    assert.equal(alertTriageCaption(acked), "Acknowledged");
+    assert.equal(
+      alertTriageCaption({ status: "active", acknowledgedAt: undefined }),
+      "Awaiting officer acknowledgment"
+    );
   });
 });

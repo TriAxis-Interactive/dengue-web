@@ -19,6 +19,7 @@ import {
   RiskBadge,
   StatCard,
 } from "@/components/ui/state-views";
+import { isMockMode } from "@/lib/api";
 import { useAlerts, useBreedingAreas, useDistrictForecast, useReports } from "@/lib/queries";
 import { formatDateTime, formatDecimal, formatNumber, getHabitatLabel } from "@/lib/utils";
 
@@ -156,12 +157,20 @@ export default function DistrictForecastDetailPage() {
                           {b.riskScore}/100
                         </span>
                       </div>
+                      {isMockMode() ? (
+                      <>
                       <p className="text-[11px] text-muted-foreground">
                         {b.mohArea} · {getHabitatLabel(b.habitatType)}
                       </p>
                       <p className="text-[11px] text-muted-foreground flex items-center gap-1">
                         <Droplets className="h-3 w-3" /> Larval Index: {b.larvalIndex}
                       </p>
+                      </>
+                      ) : (
+                      <p className="text-[11px] text-muted-foreground">
+                        {b.status} · CNN risk {b.riskLevel}
+                      </p>
+                      )}
                     </div>
                   ))
                 )}
