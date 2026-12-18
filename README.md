@@ -4,7 +4,7 @@ Authority-facing **dashboard** for the Dengue Early-Warning system (Sri Lanka).
 
 Health officials use this Next.js app to review **district forecasts**, **citizen breeding-site reports**, **CNN habitat scores**, and **maps** in one place—so they can prioritize field action.
 
-The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Live mode requires officer `POST /auth/login` (OpenAPI `0.1.2`). Last tagged pin: [`dengue-shared` `v0.1.1`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.1).
+The UI talks **only** to [`dengue-backend`](https://github.com/TriAxis-Interactive/dengue-backend) public APIs. It never calls S3 or [`dengue-ml`](https://github.com/TriAxis-Interactive/dengue-ml) directly. Live mode requires officer `POST /auth/login`. Contract pin: [`dengue-shared` `v0.1.2`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.2).
 
 ---
 
@@ -149,10 +149,10 @@ With live mode (`NEXT_PUBLIC_USE_MOCK_DATA=false`), sign in as an officer first.
 
 ## Pinned contract
 
-**`dengue-shared` tag [`v0.1.1`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.1)** ([ADR 012](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.1/docs/decisions/012-openapi-v0.1.1-hitl-media.md)).
+**`dengue-shared` tag [`v0.1.2`](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/tree/v0.1.2)** ([ADR 013](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka/blob/v0.1.2/docs/decisions/013-openapi-v0.1.2-login.md)).
 
 Prefer OpenAPI codegen from that tag; until then shared shapes live in `types/openapi.ts` / adapters.  
-**Not in v0.1.0 (stay mock or disabled in live mode):** `/dashboard/summary`, `/maps/breeding-areas`, report/alert status PATCHes.
+**Not in the live contract (stay mock or disabled in live mode):** `/dashboard/summary`, `/maps/breeding-areas`, report/alert status PATCHes.
 
 System narrative & forecast MAE plots: [`dengue-shared` README](https://github.com/TriAxis-Interactive/dengue-aware-Sri-Lanka#readme) · [`dengue-ml` README](https://github.com/TriAxis-Interactive/dengue-ml#readme).
 
